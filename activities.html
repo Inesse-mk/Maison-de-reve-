@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activités & Découvertes - Maison de rêves</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="activities.css">
+</head>
+<body>
+     <header class="main-header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <span>Maison de Rêves</span>
+            </a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="chambres.html">Nos chambres</a></li>
+                    <li><a href="galerie.html">Galerie</a></li>
+                    <li><a href="activities.html" class="active">Activités</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="mobile-menu-btn" aria-label="Menu mobile">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="activities-section">
+            <div class="section-header">
+                <h2>Activités & Découvertes</h2>
+                <p>Explorez les trésors de la Provence et vivez des expériences authentiques</p>
+            </div>
+            
+            <div class="season-filters">
+                <button class="season-btn active" data-season="all">Toutes saisons</button>
+                <button class="season-btn" data-season="printemps">Printemps</button>
+                <button class="season-btn" data-season="ete">Été</button>
+                <button class="season-btn" data-season="automne">Automne</button>
+                <button class="season-btn" data-season="hiver">Hiver</button>
+            </div>
+            
+            <div class="activities-grid">
+                <!-- Activité 1 -->
+                <div class="activity-card" data-seasons="printemps,ete,automne">
+                    <div class="activity-image">
+                        <img src="images/activities/bedoutdoor.avif" alt="Champs de lavande">
+                        <span class="activity-season">Printemps-Été-Automne</span>
+                    </div>
+                    <div class="activity-content">
+                        <h3>Route de la Lavande</h3>
+                        <p>Parcourez les routes embaumées de la lavande en fleurs et visitez des distilleries traditionnelles pour découvrir les secrets de l'or violet de Provence.</p>
+                        
+                        <ul class="activity-features">
+                            <li><i class="fas fa-car"></i> Circuit d'une journée</li>
+                            <li><i class="fas fa-camera"></i> Points photo exceptionnels</li>
+                            <li><i class="fas fa-shopping-bag"></i> Boutique de produits dérivés</li>
+                            <li><i class="fas fa-clock"></i> De mai à septembre</li>
+                        </ul>
+                        
+                        <div class="activity-actions">
+                            <span class="activity-price">À partir de 45€/pers.</span>
+                            <a href="#reservation" class="btn-outline">Réserver</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Activité 2 -->
+                <div class="activity-card" data-seasons="ete,automne">
+                    <div class="activity-image">
+                        <img src="images/activities/laplace_ville.jpg" alt="Village provençal">
+                        <span class="activity-season">Été-Automne</span>
+                    </div>
+                    <div class="activity-content">
+                        <h3>Marchés Provençaux</h3>
+                        <p>Immergez-vous dans l'ambiance authentique des marchés colorés de Provence et dégustez les produits du terroir.</p>
+                        
+                        <ul class="activity-features">
+                            <li><i class="fas fa-shopping-basket"></i> Produits locaux et artisanat</li>
+                            <li><i class="fas fa-utensils"></i> Dégustations gratuites</li>
+                            <li><i class="fas fa-map"></i> Itinéraire personnalisé</li>
+                            <li><i class="fas fa-calendar"></i> Toute l'année (varie par village)</li>
+                        </ul>
+                        
+                        <div class="activity-actions">
+                            <span class="activity-price">Visite libre</span>
+                            <a href="#contact" class="btn-outline">Conseils</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Activité 3 -->
+                <div class="activity-card" data-seasons="printemps,ete,automne">
+                    <div class="activity-image">
+                        <img src="images/activities/femme_sport.jpg" alt="Randonnée">
+                        <span class="activity-season">Printemps-Été-Automne</span>
+                    </div>
+                    <div class="activity-content">
+                        <h3>Randonnées Olfactives</h3>
+                        <p>Découvrez la garrigue provençale et ses senteurs enivrantes lors de randonnées guidées à travers les collines.</p>
+                        
+                        <ul class="activity-features">
+                            <li><i class="fas fa-hiking"></i> Niveau facile à modéré</li>
+                            <li><i class="fas fa-leaf"></i> Découverte de la flore locale</li>
+                            <li><i class="fas fa-binoculars"></i> Observation de la faune</li>
+                            <li><i class="fas fa-clock"></i> 2-3 heures selon parcours</li>
+                        </ul>
+                        
+                        <div class="activity-actions">
+                            <span class="activity-price">25€/pers.</span>
+                            <a href="#reservation" class="btn-outline">Réserver</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Activité 4 -->
+                <div class="activity-card" data-seasons="printemps,ete">
+                    <div class="activity-image">
+                        <img src="images/activities/pique-nique.jpg" alt="Dégustation de vin">
+                        <span class="activity-season">Printemps-Été</span>
+                    </div>
+                    <div class="activity-content">
+                        <h3>Pique-Nique</h3>
+                        <p>Profitez d'un moment convivial en plein air dans des lieux d'exception et savourez un pique-nique gourmand composé de spécialités locales.</p>
+                        
+                        <ul class="activity-features">
+                            <li><i class="fas fa-shopping-basket"></i> Panier pique-nique inclus</li>
+                            <li><i class="fas fa-apple-whole"></i> Produits frais et locaux</li>
+                            <li><i class="fas fa-leaf"></i> Cadre naturel unique</li>
+                            <li><i class="fas fa-truck"></i> Service livraison offert</li>
+                        </ul>
+                        
+                        <div class="activity-actions">
+                            <span class="activity-price">À partir de 35€/pers.</span>
+                            <a href="#reservation" class="btn-outline">Réserver</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Activité 5 -->
+                <div class="activity-card" data-seasons="hiver,printemps,automne">
+                    <div class="activity-image">
+                        <img src="images/activities/cuisine_provençale.jpg" alt="Cours de cuisine">
+                        <span class="activity-season">Hiver-Printemps-Automne</span>
+                    </div>
+                    <div class="activity-content">
+                        <h3>Atelier Cuisine Provençale</h3>
+                        <p>Apprenez à préparer des spécialités provençales avec un chef local using des produits frais du marché.</p>
+                        
+                        <ul class="activity-features">
+                            <li><i class="fas fa-mortar-pestle"></i> Recettes authentiques</li>
+                            <li><i class="fas fa-utensil-spoon"></i> Repas inclus</li>
+                            <li><i class="fas fa-book"></i> Livret de recettes offert</li>
+                            <li><i class="fas fa-users"></i> Groupes de 6 personnes max</li>
+                        </ul>
+                        
+                        <div class="activity-actions">
+                            <span class="activity-price">65€/pers.</span>
+                            <a href="#reservation" class="btn-outline">Réserver</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Activité 6 -->
+                <div class="activity-card" data-seasons="printemps,ete,automne">
+                    <div class="activity-image">
+                        <img src="images/activities/montagne.jpg" alt="Alpilles">
+                        <span class="activity-season">Printemps-Été-Automne</span>
+                    </div>
+                    <div class="activity-content">
+                        <h3>Balade dans les Alpilles</h3>
+                        <p>Découvrez les paysages emblématiques des Alpilles, ses villages perchés et ses sites historiques exceptionnels.</p>
+                        
+                        <ul class="activity-features">
+                            <li><i class="fas fa-mountain"></i> Panoramas à couper le souffle</li>
+                            <li><i class="fas fa-history"></i> Sites historiques</li>
+                            <li><i class="fas fa-camera"></i> Guides photographes</li>
+                            <li><i class="fas fa-road"></i> Transport inclus</li>
+                        </ul>
+                        
+                        <div class="activity-actions">
+                            <span class="activity-price">40€/pers.</span>
+                            <a href="#reservation" class="btn-outline">Réserver</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="map-section">
+            <div class="section-header">
+                <h2>Carte des Activités</h2>
+                <p>Localisez les sites incontournables autour de notre maison d'hôtes</p>
+            </div>
+            
+            <div class="map-container">
+                <div class="map-overlay">
+                    <h3>Points d'intérêt</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Marchés provençaux</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Domaines viticoles</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Sentiers de randonnée</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Villages perchés</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Sites historiques</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Champs de lavande</li>
+                    </ul>
+                </div>
+                <!-- La carte sera intégrée ici avec JavaScript -->
+                <div id="map" style="width: 100%; height: 100%;"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h4>Maison de rêves</h4>
+                <p>Ancienne magnanerie du 17ème siècle entièrement rénovée en chambres d'hôtes au cœur de la Provence.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-google"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="chambres.html">Nos chambres</a></li>
+                    <li><a href="galerie.html">Galerie</a></li>
+                    <li><a href="contact.html">Contact & Réservation</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Contact</h4>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> Route des Alpilles, Provence</li>
+                    <li><i class="fas fa-phone"></i> +33 6 12 34 56 78</li>
+                    <li><i class="fas fa-envelope"></i> contact@maisondereves.com</li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Informations</h4>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Check-in: 16h-19h</li>
+                    <li><i class="fas fa-check-circle"></i> Check-out: avant 11h</li>
+                    <li><i class="fas fa-check-circle"></i> Animaux non acceptés</li>
+                    <li><i class="fas fa-check-circle"></i> Paiement sécurisé</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 Maison de rêves - Tous droits réservés. Site créé avec passion en Provence.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Filtrage des activités par saison
+        document.addEventListener('DOMContentLoaded', function() {
+            const seasonButtons = document.querySelectorAll('.season-btn');
+            const activityCards = document.querySelectorAll('.activity-card');
+            
+            seasonButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Retirer la classe active de tous les boutons
+                    seasonButtons.forEach(btn => btn.classList.remove('active'));
+                    // Ajouter la classe active au bouton cliqué
+                    button.classList.add('active');
+                    
+                    const season = button.getAttribute('data-season');
+                    
+                    activityCards.forEach(card => {
+                        if (season === 'all') {
+                            card.style.display = 'block';
+                        } else {
+                            const cardSeasons = card.getAttribute('data-seasons').split(',');
+                            if (cardSeasons.includes(season)) {
+                                card.style.display = 'block';
+                            } else {
+                                card.style.display = 'none';
+                            }
+                        }
+                    });
+                });
+            });
+            
+            // // Menu mobile
+            // const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            // const mainNav = document.querySelector('.main-nav');
+            
+            // mobileMenuBtn.addEventListener('click', () => {
+            //     mainNav.classList.toggle('show');
+            //     const icon = mobileMenuBtn.querySelector('i');
+                
+            //     if (mainNav.classList.contains('show')) {
+            //         icon.classList.remove('fa-bars');
+            //         icon.classList.add('fa-times');
+            //         document.body.style.overflow = 'hidden';
+            //     } else {
+            //         icon.classList.remove('fa-times');
+            //         icon.classList.add('fa-bars');
+            //         document.body.style.overflow = 'auto';
+            //     }
+            // });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact & Réservation - Maison de rêves</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Ajout de Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="contact.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <span>Maison de Rêves</span>
+            </a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="chambres.html">Nos chambres</a></li>
+                    <li><a href="galerie.html">Galerie</a></li>
+                    <li><a href="activities.html">Activités</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="mobile-menu-btn" aria-label="Menu mobile">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="contact-section">
+            <div class="section-header">
+                <h2>Contact & Réservation</h2>
+                <p>Nous sommes à votre disposition pour toute question ou réservation</p>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Coordonnées</h3>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Adresse</h4>
+                                <p>Route des Alpilles<br>13520 Les Baux-de-Provence<br>France</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Téléphone</h4>
+                                <p>+33 6 12 34 56 78</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Email</h4>
+                                <p>contact@maisondereves.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Horaires</h4>
+                                <p>Réception: 8h-20h<br>Check-in: 16h-19h<br>Check-out: avant 11h</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="social-contact">
+                        <h4>Suivez-nous</h4>
+                        <div class="social-icons">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-whatsapp"></i></a>
+                            <a href="#"><i class="fab fa-google"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Envoyez-nous un message</h3>
+                    
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Nom complet</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Téléphone</label>
+                            <input type="tel" id="phone" class="form-control">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Sujet</label>
+                            <select id="subject" class="form-control" required>
+                                <option value="">Sélectionnez un sujet</option>
+                                <option value="reservation">Réservation</option>
+                                <option value="information">Demande d'information</option>
+                                <option value="table">Table d'hôtes</option>
+                                <option value="other">Autre</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" class="form-control" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary">Envoyer le message</button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Nouveau système de réservation en plusieurs étapes -->
+            <div class="booking-container">
+                <div class="booking-header">
+                    <h3>Réserver votre séjour</h3>
+                    <p>Vivez une expérience provençale authentique</p>
+                </div>
+                
+                <div class="booking-steps">
+                    <div class="step active" data-step="1">
+                        <div class="step-number">1</div>
+                        <span class="step-text">Dates</span>
+                    </div>
+                    <div class="step" data-step="2">
+                        <div class="step-number">2</div>
+                        <span class="step-text">Chambre</span>
+                    </div>
+                    <div class="step" data-step="3">
+                        <div class="step-number">3</div>
+                        <span class="step-text">Options</span>
+                    </div>
+                    <div class="step" data-step="4">
+                        <div class="step-number">4</div>
+                        <span class="step-text">Résumé</span>
+                    </div>
+                </div>
+                
+                <form id="bookingForm" class="booking-form">
+                    <!-- Étape 1: Dates -->
+                    <div class="form-section active" data-step="1">
+                        <h2 class="form-title">Quand souhaitez-vous venir ?</h2>
+                        
+                        <div class="date-inputs">
+                            <div class="form-group">
+                                <label for="checkin">Arrivée</label>
+                                <input type="date" id="checkin" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="checkout">Départ</label>
+                                <input type="date" id="checkout" class="form-control" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Voyageurs</label>
+                            <div class="guest-selector">
+                                <button type="button" class="guest-button" id="decrease-guests">-</button>
+                                <div class="guest-count" id="guest-count">2 adultes</div>
+                                <button type="button" class="guest-button" id="increase-guests">+</button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <div></div> <!-- Empty div for spacing -->
+                            <button type="button" class="btn btn-primary" id="next-to-room">Suivant</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Étape 2: Chambre -->
+                    <div class="form-section" data-step="2">
+                        <h2 class="form-title">Choisissez votre chambre</h2>
+                        
+                        <div class="room-card" data-room="lavande">
+                            <div class="room-header">
+                                <div class="room-name">Chambre Lavande</div>
+                                <div class="room-price">120€/nuit</div>
+                            </div>
+                            <p>Chambre romantique avec vue sur le jardin, salle de bain privative et décoration provençale.</p>
+                            <div class="room-features">
+                                <span class="room-feature">Lit king-size</span>
+                                <span class="room-feature">Salle de bain</span>
+                                <span class="room-feature">Vue jardin</span>
+                            </div>
+                            <div class="room-availability">Disponible pour vos dates</div>
+                        </div>
+                        
+                        <div class="room-card" data-room="olivier">
+                            <div class="room-header">
+                                <div class="room-name">Chambre Olivier</div>
+                                <div class="room-price">140€/nuit</div>
+                            </div>
+                            <p>Suite spacieuse avec baignoire balnéo, espace détente et vue panoramique sur la vallée.</p>
+                            <div class="room-features">
+                                <span class="room-feature">Suite</span>
+                                <span class="room-feature">Baignoire balnéo</span>
+                                <span class="room-feature">Vue vallée</span>
+                            </div>
+                            <div class="room-availability">Disponible pour vos dates</div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" id="back-to-dates">Retour</button>
+                            <button type="button" class="btn btn-primary" id="next-to-options">Suivant</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Étape 3: Options -->
+                    <div class="form-section" data-step="3">
+                        <h2 class="form-title">Personnalisez votre séjour</h2>
+                        
+                        <div class="form-group">
+                            <label for="dinner">Table d'hôtes</label>
+                            <select id="dinner" class="form-control">
+                                <option value="no">Non merci</option>
+                                <option value="yes">Oui, réserver pour tous les soirs (35€/pers)</option>
+                                <option value="first">Juste le premier soir (35€/pers)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="breakfast">Petit-déjeuner</label>
+                            <select id="breakfast" class="form-control">
+                                <option value="included">Inclus dans le prix</option>
+                                <option value="extra">Option premium (+8€/pers/jour)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="activities">Activités</label>
+                            <select id="activities" class="form-control">
+                                <option value="none">Aucune activité</option>
+                                <option value="wine">Dégustation de vins (25€/pers)</option>
+                                <option value="cooking">Atelier cuisine (65€/pers)</option>
+                                <option value="lavender">Visite lavande (45€/pers)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="notes">Demandes spéciales</label>
+                            <textarea id="notes" class="form-control" placeholder="Allergies, préférences, célébration..."></textarea>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" id="back-to-room">Retour</button>
+                            <button type="button" class="btn btn-primary" id="next-to-summary">Suivant</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Étape 4: Résumé -->
+                    <div class="form-section" data-step="4">
+                        <h2 class="form-title">Récapitulatif de votre réservation</h2>
+                        
+                        <div class="summary-item">
+                            <span>Période</span>
+                            <span id="summary-dates">15-18 Octobre 2023 (3 nuits)</span>
+                        </div>
+                        
+                        <div class="summary-item">
+                            <span>Chambre Lavande</span>
+                            <span>360€</span>
+                        </div>
+                        
+                        <div class="summary-item">
+                            <span>Table d'hôtes (2 pers × 3 soirs)</span>
+                            <span>210€</span>
+                        </div>
+                        
+                        <div class="summary-item">
+                            <span>Dégustation de vins</span>
+                            <span>50€</span>
+                        </div>
+                        
+                        <div class="summary-total">
+                            <span>Total</span>
+                            <span>620€</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="reservation-name">Nom complet</label>
+                            <input type="text" id="reservation-name" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="reservation-email">Email</label>
+                                <input type="email" id="reservation-email" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="reservation-phone">Téléphone</label>
+                                <input type="tel" id="reservation-phone" class="form-control" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" id="back-to-options">Retour</button>
+                            <button type="submit" class="btn btn-primary">Confirmer la réservation</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+        
+        <section class="map-section">
+            <div class="section-header">
+                <h2>Nous trouver</h2>
+                <p>Accédez facilement à notre maison d'hôtes en Provence</p>
+            </div>
+            
+            <div class="map-container">
+                <div class="map-overlay">
+                    <h3>Accès</h3>
+                    <ul>
+                        <li><i class="fas fa-car"></i> A7 sortie Avignon Sud</li>
+                        <li><i class="fas fa-train"></i> Gare TGV Avignon (25km)</li>
+                        <li><i class="fas fa-plane"></i> Aéroport Marseille (60km)</li>
+                        <li><i class="fas fa-map"></i> Coordonnées GPS: 43.7447, 4.7959</li>
+                    </ul>
+                </div>
+                <div id="map"></div>
+            </div>
+        </section>
+        
+        <section class="faq-section">
+            <div class="section-header">
+                <h2>Questions fréquentes</h2>
+                <p>Informations pratiques pour préparer votre séjour</p>
+            </div>
+            
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Quels sont les horaires d'arrivée et de départ ?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>L'arrivée est possible entre 16h et 19h. Le départ est prévu avant 11h. Pour des horaires spéciaux, merci de nous contacter à l'avance.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Acceptez-vous les animaux ?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Malheureusement, nous n'acceptons pas les animaux pour garantir le confort de tous nos clients.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Proposez-vous des options pour régimes spéciaux ?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Oui, nous pouvons adapter nos repas pour les régimes végétariens, sans gluten ou allergies alimentaires. Merci de nous prévenir à l'avance.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Quels moyens de paiement acceptez-vous ?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Nous acceptons les cartes bancaires (Visa, Mastercard), les virements et les espèces (en euros).</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Y a-t-il une piscine ?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Oui, nous disposons d'une piscine chauffée d'avril à octobre, accessible de 9h à 20h.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+   <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h4>Maison de rêves</h4>
+                <p>Ancienne magnanerie du 17ème siècle entièrement rénovée en chambres d'hôtes au cœur de la Provence.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-google"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="chambres.html">Nos chambres</a></li>
+                    <li><a href="galerie.html">Galerie</a></li>
+                    <li><a href="activities.html">Activités</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Contact</h4>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> Route des Alpilles, Provence</li>
+                    <li><i class="fas fa-phone"></i> +33 6 12 34 56 78</li>
+                    <li><i class="fas fa-envelope"></i> contact@maisondereves.com</li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Informations</h4>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Check-in: 16h-19h</li>
+                    <li><i class="fas fa-check-circle"></i> Check-out: avant 11h</li>
+                    <li><i class="fas fa-check-circle"></i> Animaux non acceptés</li>
+                    <li><i class="fas fa-check-circle"></i> Paiement sécurisé</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 Maison de rêves - Tous droits réservés. Site créé avec passion en Provence.</p>
+        </div>
+    </footer>
+    <!-- Ajout de Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Script pour le FAQ
+        document.addEventListener('DOMContentLoaded', function() {
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                
+                question.addEventListener('click', () => {
+                    item.classList.toggle('active');
+                });
+            });
+            
+            // Menu mobile
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const mainNav = document.querySelector('.main-nav');
+            
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mainNav.classList.toggle('show');
+                    const icon = mobileMenuBtn.querySelector('i');
+                    
+                    if (mainNav.classList.contains('show')) {
+                        icon.classList.remove('fa-bars');
+                        icon.classList.add('fa-times');
+                        document.body.style.overflow = 'hidden';
+                    } else {
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                        document.body.style.overflow = 'auto';
+                    }
+                });
+            }
+            
+            // Validation des formulaires
+            const contactForm = document.getElementById('contactForm');
+            const bookingForm = document.getElementById('bookingForm');
+            
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Merci pour votre message ! Nous vous répondrons dans les plus brefs délais.');
+                    contactForm.reset();
+                });
+            }
+            
+            if (bookingForm) {
+                bookingForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Votre réservation a été envoyée avec succès ! Nous vous contacterons rapidement pour confirmation.');
+                    bookingForm.reset();
+                });
+            }
+            
+            // Configuration des dates
+            const today = new Date();
+            const checkinInput = document.getElementById('checkin');
+            const checkoutInput = document.getElementById('checkout');
+            
+            if (checkinInput) {
+                const tomorrow = new Date(today);
+                tomorrow.setDate(tomorrow.getDate() + 1);
+                checkinInput.min = tomorrow.toISOString().split('T')[0];
+            }
+            
+            if (checkinInput && checkoutInput) {
+                checkinInput.addEventListener('change', function() {
+                    const checkinDate = new Date(this.value);
+                    const minCheckout = new Date(checkinDate);
+                    minCheckout.setDate(minCheckout.getDate() + 1);
+                    checkoutInput.min = minCheckout.toISOString().split('T')[0];
+                    
+                    if (new Date(checkoutInput.value) <= checkinDate) {
+                        checkoutInput.value = minCheckout.toISOString().split('T')[0];
+                    }
+                });
+            }
+            
+            // Nouveau système de réservation
+            let currentStep = 1;
+            const totalSteps = 4;
+            let guestCount = 2;
+            let selectedRoom = null;
+            
+            // Éléments DOM
+            const steps = document.querySelectorAll('.step');
+            const formSections = document.querySelectorAll('.form-section');
+            const guestCountElement = document.getElementById('guest-count');
+            const decreaseButton = document.getElementById('decrease-guests');
+            const increaseButton = document.getElementById('increase-guests');
+            const roomCards = document.querySelectorAll('.room-card');
+            
+            // Navigation entre les étapes
+            function goToStep(step) {
+                // Masquer toutes les sections
+                formSections.forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Afficher la section courante
+                document.querySelector(`.form-section[data-step="${step}"]`).classList.add('active');
+                
+                // Mettre à jour les indicateurs d'étape
+                steps.forEach(s => {
+                    const stepNum = parseInt(s.getAttribute('data-step'));
+                    s.classList.remove('active', 'completed');
+                    
+                    if (stepNum === step) {
+                        s.classList.add('active');
+                    } else if (stepNum < step) {
+                        s.classList.add('completed');
+                    }
+                });
+                
+                currentStep = step;
+            }
+            
+            // Gestion du nombre de voyageurs
+            function updateGuestCount() {
+                guestCountElement.textContent = `${guestCount} ${guestCount > 1 ? 'adultes' : 'adulte'}`;
+            }
+            
+            if (decreaseButton) {
+                decreaseButton.addEventListener('click', () => {
+                    if (guestCount > 1) {
+                        guestCount--;
+                        updateGuestCount();
+                    }
+                });
+            }
+            
+            if (increaseButton) {
+                increaseButton.addEventListener('click', () => {
+                    if (guestCount < 4) {
+                        guestCount++;
+                        updateGuestCount();
+                    }
+                });
+            }
+            
+            // Sélection de chambre
+            if (roomCards.length > 0) {
+                roomCards.forEach(card => {
+                    card.addEventListener('click', () => {
+                        roomCards.forEach(c => c.classList.remove('selected'));
+                        card.classList.add('selected');
+                        selectedRoom = card.getAttribute('data-room');
+                    });
+                });
+            }
+            
+            // Navigation
+            if (document.getElementById('next-to-room')) {
+                document.getElementById('next-to-room').addEventListener('click', () => goToStep(2));
+            }
+            
+            if (document.getElementById('next-to-options')) {
+                document.getElementById('next-to-options').addEventListener('click', () => {
+                    if (selectedRoom) {
+                        goToStep(3);
+                    } else {
+                        alert('Veuillez sélectionner une chambre');
+                    }
+                });
+            }
+            
+            if (document.getElementById('next-to-summary')) {
+                document.getElementById('next-to-summary').addEventListener('click', () => goToStep(4));
+            }
+            
+            if (document.getElementById('back-to-dates')) {
+                document.getElementById('back-to-dates').addEventListener('click', () => goToStep(1));
+            }
+            
+            if (document.getElementById('back-to-room')) {
+                document.getElementById('back-to-room').addEventListener('click', () => goToStep(2));
+            }
+            
+            if (document.getElementById('back-to-options')) {
+                document.getElementById('back-to-options').addEventListener('click', () => goToStep(3));
+            }
+            
+            // Initialisation de la carte
+            function initMap() {
+                // Coordonnées de la maison d'hôtes
+                const coordinates = [43.7447, 4.7959];
+                
+                // Création de la carte
+                const map = L.map('map').setView(coordinates, 13);
+                
+                // Ajout des tuiles OpenStreetMap
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                }).addTo(map);
+                
+                // Ajout d'un marqueur
+                const marker = L.marker(coordinates).addTo(map);
+                marker.bindPopup("<b>Maison de rêves</b><br>Route des Alpilles, Les Baux-de-Provence").openPopup();
+                
+                // Ajustement de la carte après le chargement
+                setTimeout(() => {
+                    map.invalidateSize();
+                }, 200);
+            }
+            
+            // Initialiser la carte une fois le DOM chargé
+            initMap();
+        });
+    </script>
+</body>
+</html>
